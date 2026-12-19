@@ -35,7 +35,9 @@ How to build and test: docs/DEVELOPMENT.md. History of how each fact was found: 
   with the same Unity (2019.4.26f1) open with `AssetBundle.LoadFromFile`, except one whose CAB name FFV
   already has loaded (FFI's `key_newgame`: returns null). Unity refuses to open a bundle twice (`FfiDeps`).
 - [C] FFI effect bundles depend on CAB-1180 (shader, also in FFV), FFI's effect meshes and effect textures.
-- [C] FFI's materials as loaded draw nothing; a copy (`new Material(m)`) draws (cause unknown).
+- [C] FFI's materials as loaded draw nothing; a copy (`new Material(m)`) draws. Values put back with
+  SetFloat on such a material read back right but do not reach the drawing (every pixel samples the texture's
+  centre: flat blocks) until `m.shader = m.shader`, which also resets `renderQueue` (`FfiEffectShaders`, issue #1).
 - [C] Addressables root: `FINAL FANTASY V_Data/StreamingAssets/aa/StandaloneWindows64/` (`<base>_assets_all_<hash>.bundle`).
 - [C] Text: `message` bundle, `system_en` etc. (key TAB value). Master: `master` bundle, CSV with header.
 - [C] Data keyed by id outside the master rows, so a copied row with a new id lacks it:
@@ -195,6 +197,8 @@ How to build and test: docs/DEVELOPMENT.md. History of how each fact was found: 
 - [C] Map effects (object types 10 / 11) name a mapobject row whose asset is an effect bundle (ef_ff1_m_001:
   Prefabs/EffectPrefab, Materials/...). FFV ships five of FFI's (ef_ff1_m_002, 004-007 as its rows 224,
   183-186). FFI's others load with FFI's effects meshes / textures (FfiDeps) and FFV's effect shader.
+- [C] A tilemap's near layer (`NearBGLayer1`, `screen_effect`: a dungeon's mist, scrolling at half the party's
+  speed) names its effect by a mapobject id too (`asset_id`): `FfiMaps.NearEffects` remaps it (issue #15).
 - [C] Event script Branch operands are (variable index, value, jump target), e.g. `Branch [0, 0, 7]
   MessageSelection` jumps to 7 on the first choice; `Branch [0, 1, 12] MapLocalVariable` after RemoveGil
   jumps when the gil was paid. A talk runs the person's script through EventActionScript.RunScript(name).

@@ -375,7 +375,7 @@ internal static class FfiMaps
                     if (k == "entity_default") text = TrimEntities(text, (string)map["name"]!, out _);
                     if (k == "damage") text = DamageCells(text);
                     if (k == "collision" && FfiMapRows.Churches.Contains((string)map["name"]!)) text = OpenChurch(text);
-                    if (k == "tilemap") { text = FarGroups(text, pm, cacheDir); FfiRoofs.Note((string)map["name"]!, text); }
+                    if (k == "tilemap") { text = NearEffects(FarGroups(text, pm, cacheDir), (string)map["name"]!); FfiRoofs.Note((string)map["name"]!, text); }
                     Put(asset, Text(asset, text));
                 }
             }
@@ -447,6 +447,27 @@ internal static class FfiMaps
         string text = root.ToJsonString();
         foreach (var g in groups) text = text.Replace($"\"{g}\"", $"\"{g}_ff1\"").Replace($"/{g}/", $"/{g}_ff1/");
         return text;
+    }
+
+    // FFI's near layers (NearBGLayer1: the mist, snow or heat over a dungeon, scrolling at half the party's speed) name
+    // their effect by asset_id, an FFI mapobject id: our row for it, as for the entities (EffectEntity). Left as it
+    // was, FFV drew its own effect of that id (issue #15: the Marsh Cave's mist, 191, was ef_ff5_m_005). An effect we
+    // don't have is taken off (0, as on the layers without one).
+    private static string NearEffects(string json, string mapName)
+    {
+        var root = JsonNode.Parse(json)!;
+        int n = 0;
+        foreach (var l in root["layers"]!.AsArray())
+        {
+            if ((string?)l?["name"] is not { } name || !name.StartsWith("NearBGLayer")) continue;
+            var asset = Prop(l!, "asset_id");
+            if (asset == null || (int)asset["value"]! is not (> 0 and var id)) continue;
+            int row = FfiMapObjects.Row(id);
+            if (row == 0) Plugin.L.LogWarning($"[MAPS] {mapName} {name}: FFI's effect {id} is missing: left out");
+            asset["value"] = row;
+            n++;
+        }
+        return n == 0 ? json : root.ToJsonString();
     }
 
     // FFI's damage floors (lava): FFI's tile_damage has one row, id 1 = 1 HP a step with sound 5 (ff0_field
