@@ -17,17 +17,19 @@ namespace FFV.FF1Mod;
 /// prologue's birds (ef_ff1_e_017) sampled one texel of their sheet, its magenta background (tiling 0), and the
 /// fountain's spray stood still (scroll 0). Each one gets FFI's saved values back from FfiEffectMaterials
 /// (tools/effects/gen.py, from FFI's bundles), checked per material: effects assign theirs after the renderer shows.
+/// The shader is then set again, or the values never reach the drawing (issue #1, the second time).
 /// </summary>
 internal static class FfiEffectShaders
 {
-    private static readonly HashSet<System.IntPtr> _done = new();
-    private static readonly HashSet<System.IntPtr> _checked = new();
+    // by Unity's instance id: an address can come back for a new object after a map change, which then went unrepaired
+    private static readonly HashSet<int> _done = new();
+    private static readonly HashSet<int> _checked = new();
 
     // an FFI effect material (FfiEffectMaterials, by name; an instance is "<name> (Instance)") whose saved properties
     // the load dropped: its floats, colors, tiling and keywords are put back, once per material
     private static void Restore(Material m)
     {
-        if (m == null || !_checked.Add(m.Pointer)) return;
+        if (m == null || !_checked.Add(m.GetInstanceID())) return;
         string name = m.name.Replace(" (Instance)", "");
         if (!FfiEffectMaterials.Floats.TryGetValue(name, out var fl)) return;
         bool lost = false;
@@ -38,6 +40,11 @@ internal static class FfiEffectShaders
         if (FfiEffectMaterials.Textures.TryGetValue(name, out var tx))
             foreach (var t in tx) { m.SetTextureScale(t.Name, new Vector2(t.SX, t.SY)); m.SetTextureOffset(t.Name, new Vector2(t.OX, t.OY)); }
         if (FfiEffectMaterials.Keywords.TryGetValue(name, out var kw)) foreach (var k in kw) m.EnableKeyword(k);
+        // the values alone do not reach the drawing (GetFloat shows them, yet every pixel sampled the texture's centre: the
+        // fountain a still block, the Cavern of Ice's fog white squares) until the shader is set again; that resets the queue
+        int queue = m.renderQueue;
+        m.shader = m.shader;
+        m.renderQueue = queue;
         Plugin.L.LogInfo($"[EFFECTS] {m.name}: saved properties restored ({fl.Length} floats{(kw != null ? ", keywords " + string.Join(" ", kw) : "")})");
     }
 
@@ -56,12 +63,12 @@ internal static class FfiEffectShaders
 
     private static void Trail(ParticleSystemRenderer r)
     {
-        if (!r.gameObject.activeInHierarchy || _done.Contains(r.Pointer)) return;
+        if (!r.gameObject.activeInHierarchy || _done.Contains(r.GetInstanceID())) return;
         var mats = r.sharedMaterials;
         var trail = r.trailMaterial;
         if (mats.Length != 2 || trail == null || mats[0] == null || trail.Pointer == mats[0].Pointer) return;
         if (trail.shaderKeywords.Length > 0 || mats[0].shaderKeywords.Length == 0) return;
-        _done.Add(r.Pointer);
+        _done.Add(r.GetInstanceID());
         Plugin.L.LogInfo($"[EFFECTS] {r.transform.parent?.parent?.name}/{r.name}: trail material {trail.name} -> a copy of the prepared {mats[0].name}");
         r.trailMaterial = new Material(mats[0]);       // a copy: the shared instance itself draws nothing as a trail
     }
