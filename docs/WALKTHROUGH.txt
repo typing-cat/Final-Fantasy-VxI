@@ -339,8 +339,9 @@ ELVEN CASTLE
 MARSH CAVE (south-west of Elfheim)
   Poison-heavy: bring Antidotes or Poisona. The Crown lies in the deepest
   room, in a guarded chest (a fight).
-  Blue Magic: Crawler (Pond's Chorus), Shadow (Dark Spark),
-              Gargoyle (Aero), Werewolf (Moon Flute)
+  Blue Magic: Black Widow (Vampire), Gargoyle (Aero), Werewolf (Moon
+              Flute), Shadow (Off-Guard), Gray Ooze (Transfusion, by
+              Control); at sea, Bigeyes (Flash)
   Treasure: Dagger, Potion x5, 2500 gil x5, Broadsword I, Phoenix Down,
             Silver Armlet x2, Cottage, Antidote, Crown
 
@@ -398,9 +399,9 @@ Ninja's scrolls and the Chemist's Mix ingredients.
   party out of a dungeon.
 
 CAVERN OF EARTH (south-west of Melmond)
-  Blue Magic: Mummy (Level 2 Old), Piscodemon (Lilliputian Lyric),
-              Hill Gigas (Off-Guard), Troll (???), Earth Elemental
-              (Level 4 Graviga), Gargoyle, Werewolf
+  Blue Magic: Cockatrice (Aera), Wraith (Dark Spark), Earth Elemental
+              (Level 4 Graviga), Hill Gigas (Off-Guard), Gargoyle,
+              Werewolf
   Treasure: Antidote, Potion, Leather Shield, Coral Sword I, Tent x2,
             Sleeping Bag, Gold Needle, Staff, Mythril Shield, Star Ruby,
             and gil: 4500 x2, 4000 x2, 3300, 3200 x2, 2500 x2, 1600 x2,
@@ -451,9 +452,11 @@ CRESCENT LAKE (south of the inner sea)
 
 MOUNT GULG (the volcano, by canoe up the river)
   Lava floors burn 1 HP a step. Fire-element foes: bring ice.
-  Blue Magic: Ogre Mage (Magic Hammer), Sphinx (Time Slip), Fire
-              Elemental (Level 3 Flare), Lava Worm (Self-Destruct),
-              Hellhound and other fire breathers (Flamethrower)
+  Blue Magic: Ogre Mage (Magic Hammer), Sphinx (White Wind, by Control),
+              Fire Gigas (???), Lava Worm (Self-Destruct), Hellhound and
+              other fire breathers (Flamethrower); on the rivers,
+              Crocodile (Pond's Chorus), Hydra (Aqua Breath), Ochu
+              (Death Claw)
   Treasure: Lilith Rod, Partisan, Mythril Helm I x2, Great Sword I,
             Mythril Axe, Mythril Shield, Mythril Gloves I, Ice Brand I,
             Flame Shield I, Flame Mail, Staff, Phoenix Down, Hi-Potion,
@@ -477,8 +480,8 @@ MOUNT GULG (the volcano, by canoe up the river)
 CAVERN OF ICE (by canoe, east of Crescent Lake)
   Cracked floors drop you a level, as in FFI. Undead and frost foes: bring
   fire and Dia.
-  Blue Magic: Specter (Doom), Dark Wizard (Level 5 Death),
-              Manticore (1000 Needles)
+  Blue Magic: Dark Wizard (Level 5 Death), Mindflayer (Mind Blast),
+              Wraith (Dark Spark), Cockatrice (Aera)
   Treasure: Ether, Dragon Fang, Sleeping Bag, Ice Shield I, Flame Sword,
             Clothes, Mythril Gloves I, Ice Armor, Elven Bow,
             and gil: 6400, 6300, 5700, 4500 x2, 2500
@@ -554,9 +557,8 @@ Sunken Shrine.
 
 SUNKEN SHRINE
   Sea foes: lightning works well.
-  Blue Magic: Kraken/Deepeyes (Flash), Mindflayer (Mind Blast),
-              Sahagin Prince and Sea Troll (Aqua Breath),
-              Water Naga (White Wind: Control it and have it cast on you)
+  Blue Magic: Water Naga (Lilliputian Lyric), Water Elemental (Aqua
+              Breath), Kraken/Deepeyes (Flash)
   Treasure: Light Axe x2, Ribbon I, Magus Rod, Giant's Gloves,
             Diamond Armor I, Mage's Staff, Holy Lance, Diamond Shield I,
             Diamond Armlet, Rune Chime, Diamond Helm I, Diamond Gloves,
@@ -590,8 +592,9 @@ WATERFALL CAVERN (by canoe up the river north of Onrac, behind the falls)
             Rainbow Dress, Defender I
 
 MIRAGE TOWER (in the northern desert; the Chime opens it)
-  Blue Magic: Wyvern (Aera), Sabertooth (Death Claw),
-              Guardian (Missile), Vampire (Vampire)
+  Blue Magic: Nightmare (Time Slip), King Mummy (Level 2 Old), Wyvern
+              (Aera), Guardian (Missile), Vampire (Vampire); in the
+              deserts, Tyrannosaur (Level 3 Flare)
   Treasure: Tent, Aegis Shield I, Apollo's Harp, Vorpal Sword,
             Healing Helm, Red Slippers, Murasame, Dragon Mail,
             Thor's Hammer I, Sun Blade, Cottage,
@@ -607,9 +610,10 @@ FLYING FORTRESS
   The hardest dungeon so far. One long corridor is home to WARMECH
   (Lv 29, HP 19,999, half fire / ice / lightning / earth): a rare,
   optional encounter, much tougher than Tiamat. Its Nuke teaches Missile.
-  Blue Magic: Spirit Naga (Transfusion, by Control), Death Knight
-              (Roulette), Air Elemental (Aeroga), Stone Golem (Mighty
-              Guard, by Control), Soldier (Missile), Vampire Lord (Vampire)
+  Blue Magic: Dark Fighter (Doom), Death Knight (Roulette), Air
+              Elemental (Aeroga), Stone Golem (Mighty Guard, by Control),
+              Manticore (1000 Needles), Soldier (Missile), Vampire Lord
+              (Vampire)
   Treasure: Artemis's Bow, Fuma Shuriken, Dark Matter, Razer,
             Healing Helm, Protect Ring I x2, Dragon Lance, Mythril Helm I,
             Diamond Gloves, Ribbon I, Diamond Shield I, White Robe I,
@@ -645,7 +649,8 @@ CHAOS SHRINE (past)
                   (Thundara, Ink)
     TIAMAT        Lv 61  HP 30,214  half: fire, ice, lightning, earth,
                   poison (all eight of her elements and spells)
-  Blue Magic: Death Knight, Air Elemental and Stone Golem appear here too.
+  Blue Magic: Dark Fighter, Death Knight, Air Elemental and Stone Golem
+              appear here too.
   Treasure: Dry Ether, Elixir x2, Protect Ring I, Protect Cloak,
             Sasuke's Blade, Masamune I (the last, deepest chest)
 
@@ -780,35 +785,40 @@ Transfusion, Mighty Guard) are learned FFV's way: Control the monster
   Monster                        Blue spell          Where
   -----------------------------  ------------------  --------------------------
   Goblin, Goblin Guard           Goblin Punch        Chaos Shrine, world map
-  Crawler                        Pond's Chorus       Marsh Cave
-  Shadow                         Dark Spark          Marsh Cave
+  Black Widow                    Vampire             Chaos Shrine, Marsh Cave
+  Bigeyes                        Flash               the sea
   Gargoyle                       Aero                Marsh Cave, Earth
+  Gray Ooze                      Transfusion (Ctrl)  Marsh Cave, Mount Gulg
   Werewolf                       Moon Flute          Marsh Cave, Earth
-  Mummy                          Level 2 Old         Cavern of Earth
-  Piscodemon                     Lilliputian Lyric   Cavern of Earth
+  Shadow                         Off-Guard           Marsh Cave
   Hill Gigas                     Off-Guard           Earth, Mount Gulg
-  Troll                          ???                 Cavern of Earth
+  Cockatrice                     Aera                Earth, Cavern of Ice
+  Wraith                         Dark Spark          Earth, Cavern of Ice
   Earth Elemental                Level 4 Graviga     Cavern of Earth
+  Crocodile, White Croc          Pond's Chorus       rivers
+  Hydra                          Aqua Breath         rivers
+  Ochu, Neochu                   Death Claw          rivers
   Ogre Mage                      Magic Hammer        Mount Gulg
-  Sphinx                         Time Slip           Mount Gulg
-  Fire Elemental                 Level 3 Flare       Mount Gulg
+  Sphinx                         White Wind (Ctrl)   Mount Gulg
   Lava Worm                      Self-Destruct       Mount Gulg
+  Fire Gigas                     ???                 Mount Gulg
   Hellhound, Fire Hydra, Chimera,
     Red Dragon, Fire Lizard      Flamethrower        from Mount Gulg on
-  Specter                        Doom                Cavern of Ice
   Dark Wizard                    Level 5 Death       Cavern of Ice
-  Manticore                      1000 Needles        from the Ice Cavern on
+  Mindflayer                     Mind Blast          from Cavern of Ice on
+  King Mummy                     Level 2 Old         Citadel, Waterfall, Mirage
+  Water Naga                     Lilliputian Lyric   Sunken Shrine
+  Water Elemental                Aqua Breath         Sunken Shrine
   Kraken, Deepeyes               Flash               Sunken Shrine
-  Mindflayer                     Mind Blast          Sunken Shrine, Fortress
-  Sahagin Prince, Sea Troll      Aqua Breath         Sunken Shrine
-  Water Naga                     White Wind (Ctrl)   Sunken Shrine
-  Wyvern                         Aera                Mirage Tower
-  Sabertooth                     Death Claw          Mirage Tower
+  Nightmare                      Time Slip           Waterfall, Mirage Tower
+  Wyvern                         Aera                Mirage Tower, world map
+  Manticore                      1000 Needles        world map, Fortress
   Guardian, Soldier              Missile             Mirage Tower, Fortress
   Vampire, Vampire Lord          Vampire             Mirage Tower, Fortress
-  Spirit Naga                    Transfusion (Ctrl)  Flying Fortress
-  Death Knight                   Roulette            Fortress, Shrine (past)
+  Tyrannosaur                    Level 3 Flare       deserts (airship)
   Air Elemental                  Aeroga              Fortress, Shrine (past)
+  Dark Fighter                   Doom                Fortress, Shrine (past)
+  Death Knight                   Roulette            Fortress, Shrine (past)
   Stone Golem                    Mighty Guard (Ctrl) Fortress, Shrine (past)
   Warmech                        Missile             Flying Fortress
 

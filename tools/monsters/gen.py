@@ -97,36 +97,40 @@ BLUE_FFI = {70: 399, 74: 399, 80: 399, 81: 399, 82: 399,      # Blaze -> Flame T
             91: 410,                                          # Poison Darts -> 1000 Needles
             94: 398, 93: 385,                                 # Chaos: Cyclone -> Aeroga, Tsunami -> Aqua Breath
             89: 412}                                          # Nuke (Warmech) -> Missile
-# the FFV Blue spells FFI has no skill for, given to FFI monsters that suit them, in travel order (the job opens
-# at the Earth Crystal, after Lich): each monster gains the skill as an extra action (BLUE_WEIGHT of its table)
-BLUE_TEACH = {
-    "Goblin": 400, "Goblin Guard": 400,          # Goblin Punch      Chaos Shrine, world (revisit)
-    "Crawler": 390,                              # Pond's Chorus     Marsh Cave
-    "Shadow": 401,                               # Dark Spark        Marsh Cave
-    "Gargoyle": 396,                             # Aero              Marsh Cave, Cavern of Earth
-    "Werewolf": 394,                             # Moon Flute        Marsh Cave, Cavern of Earth
-    "Mummy": 388,                                # Level 2 Old       Cavern of Earth
-    "Piscodemon": 391,                           # Lilliputian Lyric Cavern of Earth
-    "Hill Gigas": 402,                           # Off-Guard         Cavern of Earth, Mount Gulg
-    "Troll": 409,                                # ???               Cavern of Earth
-    "Earth Elemental": 387,                      # Level 4 Graviga   Cavern of Earth (Lich's floor)
-    "Ogre Mage": 406,                            # Magic Hammer      Mount Gulg
-    "Sphinx": 393,                               # Time Slip         Mount Gulg
-    "Fire Elemental": 389,                       # Level 3 Flare     Mount Gulg
-    "Lava Worm": 408,                            # Self-Destruct     Mount Gulg
-    "Specter": 383,                              # Doom              Cavern of Ice
-    "Dark Wizard": 386,                          # Level 5 Death     Cavern of Ice
-    "Sahagin Prince": 385, "Sea Troll": 385,     # Aqua Breath       Sunken Shrine
-    "Water Naga": 411,                           # White Wind        Sunken Shrine (before Kraken)
-    "Wyvern": 397,                               # Aera              Mirage Tower
-    "Sabertooth": 395,                           # Death Claw        Mirage Tower
-    "Guardian": 412, "Soldier": 412,             # Missile           Mirage Tower, Flying Fortress
-    "Vampire": 405, "Vampire Lord": 405,         # Vampire           Mirage Tower, Flying Fortress
-    "Spirit Naga": 403,                          # Transfusion       Flying Fortress
-    "Death Knight": 384,                         # Roulette          Flying Fortress, Chaos Shrine
-    "Air Elemental": 398,                        # Aeroga            Flying Fortress, Chaos Shrine
-    "Stone Golem": 407,                          # Mighty Guard      Flying Fortress, Chaos Shrine (the strongest)
+# the FFV Blue spells FFI has no skill for, given to FFI monsters that suit them, each at about the point of the story
+# where FFV first shows it (docs/MAGIC.md "Blue Magic" has both scenes and the reasons for the exceptions): each
+# monster gains the skill as an extra action (BLUE_WEIGHT of its table)
+BLUE_TEACH = {                                   #                   FFI scene: where
+    "Goblin": 400, "Goblin Guard": 400,          # Goblin Punch      1.1 Chaos Shrine, world
+    "Black Widow": 405,                          # Vampire           1.1 Chaos Shrine, world, Marsh Cave
+    "Bigeyes": 392,                              # Flash             1.2 the sea
+    "Gargoyle": 396,                             # Aero              1.2 Marsh Cave, Cavern of Earth
+    "Gray Ooze": 403,                            # Transfusion       1.2 Marsh Cave, world, Mount Gulg ("fusion" in Japanese)
+    "Werewolf": 394,                             # Moon Flute        1.2 Marsh Cave, Cavern of Earth
+    "Shadow": 402, "Hill Gigas": 402,            # Off-Guard         1.2 Marsh Cave; 1.3 Cavern of Earth, Mount Gulg
+    "Cockatrice": 397, "Wyvern": 397,            # Aera              1.3 Cavern of Earth, Ice; 3.1 Mirage Tower
+    "Wraith": 401,                               # Dark Spark        1.3 Cavern of Earth, Ice
+    "Earth Elemental": 387,                      # Level 4 Graviga   1.3 Cavern of Earth (Lich's floor)
+    "Crocodile": 390, "White Croc": 390,         # Pond's Chorus     2.1 rivers
+    "Hydra": 385, "Water Elemental": 385,        # Aqua Breath       2.1 rivers; 2.3 Sunken Shrine
+    "Ochu": 395, "Neochu": 395,                  # Death Claw        2.1 rivers; 3.1 rivers, Flying Fortress
+    "Ogre Mage": 406,                            # Magic Hammer      2.1 Mount Gulg
+    "Sphinx": 411,                               # White Wind        2.1 Mount Gulg, world
+    "Lava Worm": 408,                            # Self-Destruct     2.1 Mount Gulg
+    "Fire Gigas": 409,                           # ???               2.1 Mount Gulg
+    "Dark Wizard": 386,                          # Level 5 Death     2.2 Cavern of Ice
+    "King Mummy": 388,                           # Level 2 Old       2.2 Citadel of Trials, Waterfall, Mirage Tower
+    "Water Naga": 391,                           # Lilliputian Lyric 2.3 Sunken Shrine
+    "Nightmare": 393,                            # Time Slip         3.1 Waterfall, Mirage Tower, Flying Fortress
+    "Guardian": 412, "Soldier": 412,             # Missile           3.1 Mirage Tower; 3.2 Flying Fortress
+    "Vampire": 405, "Vampire Lord": 405,         # Vampire           1.3 the boss; 3.1 Mirage Tower; 3.2 Flying Fortress
+    "Tyrannosaur": 389,                          # Level 3 Flare     3.1 world (deserts)
+    "Air Elemental": 398,                        # Aeroga            3.2 Flying Fortress, Chaos Shrine
+    "Dark Fighter": 383,                         # Doom              3.2 Flying Fortress, Chaos Shrine
+    "Death Knight": 384,                         # Roulette          3.2 Flying Fortress, Chaos Shrine
+    "Stone Golem": 407,                          # Mighty Guard      3.2 Flying Fortress, Chaos Shrine (the strongest)
 }
+TRANSFUSION = 403                                # costs the caster its life: never when it is the last one alive
 BLUE_WEIGHT = float(os.environ.get("BLUE_TEST_WEIGHT", "0.2"))   # the env var: tests only
 CONTROL_ATTACK = 91                                            # FFV's Control command "Attack"
 CONTROL_TEMPLATE = 92                                          # FFV's Control command Goblin Punch (its row is copied)
@@ -443,6 +447,7 @@ class Gen:
         emit("Nop", comment="jump target", label="top")
         emit("SyncAI", {"iValues": ["@end"]}, "wait until the monster can act")
         emit("IsMyCondition", {"iValues": [12, "@confused"]}, "confused -> attack allies")
+        if TRANSFUSION in base: emit("IsOnlyAlive", {"iValues": ["@alone"]}, "the last one alive: no Transfusion")
         for i, (frac, _) in reversed(list(enumerate(phases))):
             emit("IsParameterValue", {"iValues": [0, 33, 2, max(1, int(hp * frac)), f"@phase{i}"]}, f"HP <= {int(frac*100)}%")
         def table_(ts, comment):
@@ -457,6 +462,9 @@ class Gen:
             if i + 1 < len(phases):
                 emit("IsParameterValue", {"iValues": [0, 33, 2, max(1, int(hp * phases[i+1][0])), f"@phase{i+1}"]})
             table_(ts, f"phase {i+2}")
+        if TRANSFUSION in base:          # FFV's own users (Mythril Dragon, Birostris) jump the same way
+            emit("Nop", comment="the last one alive", label="alone")
+            table_([collections.OrderedDict((k, v) for k, v in t.items() if k != TRANSFUSION) for t in turns], "alone")
         emit("Nop", comment="confused", label="confused")
         emit("StartTable", {"iValues": [1]})
         emit("Act", {"iValues": [CONFUSED_ATTACK]})

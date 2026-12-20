@@ -84,7 +84,7 @@ and before it applies them (`SerialBattleUtility.GetSerialCalcResultDic`). Only 
 ## Blue Magic (MASTER-PLAN 4.6)
 
 The Blue Mage opens at the Earth Crystal (after Lich, Red Mage branch). All 30 of FFV's Blue spells are learnable
-from FFI's monsters, in travel order; the strongest (Mighty Guard) comes from the Stone Golems of the Flying Fortress
+from FFI's monsters, in story order; the strongest (Mighty Guard) comes from the Stone Golems of the Flying Fortress
 and the final Chaos Shrine.
 
 How FFV learns (found 2026-12-12): at the end of a won battle `Last.Systems.StatusUpProvider.GetLearningAbility`
@@ -105,43 +105,61 @@ How the mod teaches (`tools/monsters/gen.py`, `FfiBlueMagic`):
   row copied, new command / command_group rows). Spells that only touch the monster's own side (Mighty Guard,
   White Wind, Transfusion) are learned as in FFV: Control the monster and have it cast on the party.
 
-| Monster | Blue spell | Where |
-|---|---|---|
-| Goblin, Goblin Guard | Goblin Punch | Chaos Shrine, world map |
-| Crawler | Pond's Chorus | Marsh Cave |
-| Shadow | Dark Spark | Marsh Cave |
-| Gargoyle | Aero | Marsh Cave, Cavern of Earth |
-| Werewolf | Moon Flute | Marsh Cave, Cavern of Earth |
-| Mummy | Level 2 Old | Cavern of Earth |
-| Piscodemon | Lilliputian Lyric | Cavern of Earth |
-| Hill Gigas | Off-Guard | Cavern of Earth, Mount Gulg |
-| Troll | ??? | Cavern of Earth |
-| Earth Elemental | Level 4 Graviga | Cavern of Earth |
-| Ogre Mage | Magic Hammer | Mount Gulg |
-| Sphinx | Time Slip | Mount Gulg |
-| Fire Elemental | Level 3 Flare | Mount Gulg |
-| Lava Worm | Self-Destruct | Mount Gulg |
-| Hellhound, Fire Hydra, Chimera, Red Dragon, Fire Lizard (Blaze) | Flamethrower | from Mount Gulg on |
-| Specter | Doom | Ice Cavern |
-| Dark Wizard | Level 5 Death | Ice Cavern |
-| Manticore (Poison Darts) | 1000 Needles | from the Ice Cavern on |
-| Kraken (Ink), Deepeyes (Flash) | Flash | Sunken Shrine |
-| Mindflayer (Mind Blast) | Mind Blast | Sunken Shrine, Flying Fortress |
-| Sahagin Prince, Sea Troll | Aqua Breath | Sunken Shrine |
-| Water Naga | White Wind (Control) | Sunken Shrine |
-| Wyvern | Aera | Mirage Tower |
-| Sabertooth | Death Claw | Mirage Tower |
-| Guardian, Soldier | Missile | Mirage Tower, Flying Fortress |
-| Vampire, Vampire Lord | Vampire | Mirage Tower, Flying Fortress |
-| Spirit Naga | Transfusion (Control) | Flying Fortress |
-| Death Knight | Roulette | Flying Fortress, Chaos Shrine (past) |
-| Air Elemental | Aeroga | Flying Fortress, Chaos Shrine (past) |
-| Stone Golem | Mighty Guard (Control) | Flying Fortress, Chaos Shrine (past) |
-| Warmech (Nuke) | Missile | Flying Fortress |
-| Chaos (Cyclone, Tsunami) | Aeroga, Aqua Breath | the last battle (too late to use) |
+Reassigned 2026-12-20 (user decision): each spell sits at about the act and scene where FFV first shows it (sheet "FFV
+monsters" of research/ff1-monster-balance.xlsx; the FFI and FFV scenes line up as in its sheet "Scenes"), on a monster
+that suits it. The sheet also lists what FFV's monsters only do when confused (e.g. Calcruthl's Transfusion, Ice
+Soldier's Fira): first uses below count normal turns and Control lists only.
+
+| Monster | Blue spell | First in FFV | FFI scene: where |
+|---|---|---|---|
+| Goblin, Goblin Guard | Goblin Punch | 1.1 Goblin | 1.1 Chaos Shrine, world map |
+| Black Widow | Vampire | 1.1 Steel Bat | 1.1 Chaos Shrine, Marsh Cave, world map |
+| Bigeyes; Deepeyes (Flash), Kraken (Ink) | Flash | 1.1 Headstone | 1.2 the sea; 2.3 Sunken Shrine |
+| Gargoyle | Aero | 1.1 Moldwynd | 1.2 Marsh Cave, Cavern of Earth |
+| Gray Ooze | Transfusion (Control) | 1.2 Mythril Dragon | 1.2 Marsh Cave, Mount Gulg, world map |
+| Werewolf | Moon Flute | 1.2 Page 256 | 1.2 Marsh Cave, Cavern of Earth |
+| Shadow, Hill Gigas | Off-Guard | 1.2 Page 256 | 1.2 Marsh Cave; 1.3 Cavern of Earth, Mount Gulg |
+| Cockatrice, Wyvern | Aera | 1.2 Page 32 | 1.3 Cavern of Earth, Cavern of Ice; 3.1 Mirage Tower |
+| Wraith | Dark Spark | 1.3 Black Flame | 1.3 Cavern of Earth, Cavern of Ice |
+| Earth Elemental | Level 4 Graviga | 1.3 Ghidra | 1.3 Cavern of Earth |
+| Crocodile, White Croc | Pond's Chorus | 1.2 Elf Toad, 2.1 Kornago | 2.1 rivers |
+| Hydra, Water Elemental | Aqua Breath | 1.3 Dhorme Chimera | 2.1 rivers; 2.3 Sunken Shrine |
+| Sphinx | White Wind (Control) | 1.3 Enchanted Fan | 2.1 Mount Gulg |
+| Lava Worm | Self-Destruct | 1.3 Bomb | 2.1 Mount Gulg |
+| Hellhound, Fire Hydra, Chimera, Red Dragon, Fire Lizard (Blaze) | Flamethrower | 1.3 Prototype | from 2.1 Mount Gulg on |
+| Ochu, Neochu | Death Claw | 2.1 Treant | 2.1 rivers; 3.1 rivers, Flying Fortress |
+| Ogre Mage | Magic Hammer | 2.1 Drippy | 2.1 Mount Gulg |
+| Fire Gigas | ??? | 2.1 Kuza Beast | 2.1 Mount Gulg |
+| Dark Wizard | Level 5 Death | 1.2 Page 64, 2.2 Level Tricker | 2.2 Cavern of Ice |
+| King Mummy | Level 2 Old | 2.2 Level Tricker | 2.2 Citadel of Trials; 3.1 Waterfall Cavern, Mirage Tower |
+| Mindflayer (Mind Blast) | Mind Blast | 3.3 Mindflayer | from 2.2 Cavern of Ice on |
+| Water Naga | Lilliputian Lyric | 2.2 Mini Magician | 2.3 Sunken Shrine |
+| Manticore (Poison Darts) | 1000 Needles | 1.3 Lamia (Control), 2.1 Cactus | 3.1 world map, Flying Fortress |
+| Nightmare | Time Slip | 2.2 Traveler | 3.1 Waterfall Cavern, Mirage Tower, Flying Fortress |
+| Guardian, Soldier, Warmech (Nuke) | Missile | 1.2 Motor Trap | 3.1 Mirage Tower; 3.2 Flying Fortress |
+| Vampire, Vampire Lord | Vampire | (Black Widow above) | 1.3 the boss; 3.1 Mirage Tower; 3.2 Flying Fortress |
+| Tyrannosaur | Level 3 Flare | 2.3 Red Dragon, 3.1 Archeosaur | 3.1 world map (deserts) |
+| Air Elemental | Aeroga | 2.3 Magic Dragon | 3.2 Flying Fortress, Chaos Shrine (past) |
+| Dark Fighter | Doom | 3.2 The Damned | 3.2 Flying Fortress, Chaos Shrine (past) |
+| Death Knight | Roulette | 3.3 Death Dealer | 3.2 Flying Fortress, Chaos Shrine (past) |
+| Stone Golem | Mighty Guard (Control) | (Stingray, not in the sheet) | 3.2 Flying Fortress, Chaos Shrine (past) |
+| Chaos (Cyclone, Tsunami) | Aeroga, Aqua Breath |  | the last battle (too late to use) |
+
+Placed apart from FFV's scene on purpose:
+- Pond's Chorus: FFV's 1.2 would be the Marsh Cave; the user wants Toad and Mini later, so it follows Kornago (2.1).
+- Level 5 Death: at 1.2 / 1.3 it would come from groups while the whole party is level 15 or 20 at once (a certain
+  wipe), and before the Blue Mage opens. It stays at FFV's second place for it.
+- Missile waits for FFI's first machines; 1000 Needles and Mind Blast are FFI's own skills.
+- Aqua Breath, White Wind, Self-Destruct, Flamethrower: one scene late, where FFI has a monster that suits them.
+
+Transfusion costs the caster its life: its AI has a second table without it for the last monster alive, as FFV's
+own users (`IsOnlyAlive`).
 
 Tested (2026-12-12, Blue Mage `FIRSTJOB=19`, `JOBLV=4:2,19:3`): Goblins (party 786) cast Goblin Punch (400) at the
 party and the party owns 400 after the battle; a Hellhound's Blaze (copy 3002) teaches Flamethrower (399).
+Reassignment (2026-12-20): Gray Oozes in a group cast Transfusion, one alone only attacked; Crocodile, Ochu and Hydra
+cast Pond's Chorus, Death Claw and Aqua Breath. Open: a toad's Attack shows the member's weapon; not yet compared
+with FFV's own toad (the self-test cannot get past FFV's opening).
 Not tested in game: Control lists (the battle keys race the ATB), the other teachers (same two paths).
 
 ## Status

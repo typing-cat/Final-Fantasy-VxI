@@ -249,7 +249,7 @@ coexistence rules in section 2.
 - Spells sold in FFI's shops (5.3). **PLANNED**
 
 **4.6 Blue Magic** (after Phase 5; user decision 2026-12-11)
-- All 30 of FFV's Blue spells learnable from FFI's monsters in travel order, Mighty Guard (the strongest) from the
+- All 30 of FFV's Blue spells learnable from FFI's monsters, each at about the FFV scene that first shows it (reassigned 2026-12-20), Mighty Guard (the strongest) from the
   Stone Golems of the Flying Fortress and the final Chaos Shrine; FFI skills of a Blue spell's kind teach through
   type-504 copies linked at runtime (`FfiBlueMagic`, FFI mode only); Control lists for every teacher. Table and
   findings in docs/MAGIC.md "Blue Magic". **DONE** (2026-12-12; tested: Goblin Punch, Blaze -> Flamethrower;
