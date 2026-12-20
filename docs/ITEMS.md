@@ -88,7 +88,7 @@ the shops sell. Status per part: MASTER-PLAN Phase 5. FFI's data: `ff1-cache/dat
    magic FFI has no shop for is sold by its own figure, product groups 1000 + 100·kind + 1 + town index.
    **None before Melmond** (user decision 2026-12-19): their jobs come with the Earth Crystal, and Melmond is the last
    town before it. Until then they started in Corneria.
-   - Towns (`SELLER_TOWN`): by FFV level, 1–2 Melmond, 3–4 Crescent Lake, 5 Onrac (of no use before Bahamut), 6 Gaia.
+   - Towns (`SELLER_TOWN`): by FFV level, 1–2 Melmond, 3–4 Crescent Lake, 5 Onrac, 6 Gaia.
      FFI's own Time spells stay in FFI's town; those of Corneria, Pravoka and Elfheim move to Melmond, except Fear
      (FFV level 5: Onrac).
    - Prices (`SELLER_PRICE`), on FFI's price steps: level 1–6 cost 1000, 2500, 4000, 13,000, 30,000, 40,000. FFI's own
@@ -121,7 +121,7 @@ the shops sell. Status per part: MASTER-PLAN Phase 5. FFI's data: `ff1-cache/dat
      Lance (Crescent Lake), Twin Lance (Gaia).
    - Consumables FFV also has cost what FFI's economy gives them in FFI mode (the FFV item rows FfiItems swaps
      in, as for equipment): Ether 400 not 1500, Cottage 3300 not 600.
-   - Blink (FFV level 4) is sold in Crescent Lake, the last town before Bahamut lifts the level-3 cap.
+   - Blink (FFV level 4) is sold in Crescent Lake, the last town before Bahamut.
    - FFI's level 7 Curaja and Blind are spells of their own (they were merged into Curaga and Dark, so Gaia and
      Onrac re-sold those): Curaja (White 6, full HP and cures one ally) in Gaia, Blind (Black 5, Darkness on
      all enemies) in Onrac (tools/magic/gen.py).

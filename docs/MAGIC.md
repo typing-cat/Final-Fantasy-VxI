@@ -11,7 +11,7 @@ nullification all apply unchanged.
 - Levels: the new spells use FFV's spell levels. FFV's school abilities therefore cover them with no change:
   - White Mage / Black Mage / Time Mage can cast every owned spell of their school.
   - The other jobs' "White Magic Lv. N" abilities cover levels up to N. This includes Red Mage's Lv. 1–3 and the
-    Knight's post-Bahamut White Lv. 3.
+    Knight's White Lv. 3 (its last level, after Bahamut).
 - Ownership: spells are owned by the party, as in FFV. Shops come with FFI's towns (MASTER-PLAN 5.3).
   - Tests: `MAGIC=all` gives every spell; `MAGIC=new` gives only the new ones.
 
@@ -100,7 +100,7 @@ How the mod teaches (`tools/monsters/gen.py`, `FfiBlueMagic`):
   otherwise): Blaze -> Flamethrower, Flash / Ink -> Flash, Mind Blast, Poison Darts -> 1000 Needles,
   Chaos's Cyclone -> Aeroga, Tsunami -> Aqua Breath, Warmech's Nuke -> Missile.
 - The other spells are added to suitable monsters as one more action (20% of their table), with the spell's own
-  id, as FFV's scripts do; their MP is raised to 200 so they can cast.
+  id, as FFV's scripts do; their MP is the balance sheet's plus two casts of the spell.
 - Every teaching monster gets a Control list (Beastmaster): Attack and its Blue spells (FFV's Control command
   row copied, new command / command_group rows). Spells that only touch the monster's own side (Mighty Guard,
   White Wind, Transfusion) are learned as in FFV: Control the monster and have it cast on the party.

@@ -225,7 +225,8 @@ coexistence rules in section 2.
   (6.3), tests set them with `MILESTONES=`. **DONE**
 - Job changing in the menu from the start; the six starting jobs released, Freelancer withdrawn. **DONE**
 - Crystal unlock tree with per-character prerequisites: locked jobs are dimmed and refused in the job window. **DONE**
-- Job level 3 cap before Bahamut (ABP and level held at the 3rd ability; no level-up announced). **DONE**. One
+- Job level cap before Bahamut: one level short of mastery in every job (user decision 2026-12-19; was 1 to 5 by job;
+  ABP and level held there, no level-up announced). **DONE**. One
   secondary slot and no passive inheritance need no code: FFV's jobs already have one slot, and Freelancer and Mime
   only unlock after Bahamut.
 - Knight learns White Magic Lv. 3 as a 7th ability (post-Bahamut perk). **DONE**

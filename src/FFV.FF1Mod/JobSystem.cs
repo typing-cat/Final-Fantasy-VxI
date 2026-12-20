@@ -44,28 +44,17 @@ internal sealed class JobSystem : MonoBehaviour
         [RedMage] = new[] { RedMage, BlueMage, MysticKnight },
     };
     // Earth-crystal jobs need this many abilities learned in their parent starting job (judgment call: the spec names
-    // the parent but no level; 2 of the 3 pre-Bahamut abilities)
+    // the parent but no level)
     internal const int TierOneAbilities = 2;
-    // Pre-Bahamut cap per job: the abilities of the spec's "Pre-Bahamut" column, as a prefix of FFV's learning order.
-    // The spec's global rule says Lv. 3, but its job table differs per job (White Mage Lv. 1-4, Red Mage Lv. 1-2,
-    // Mystic Knight 5, Berserker 1, ...); the table is the more specific, so it wins. Summoner's Call (FFV's 6th) and
-    // Geomancer's Find Pits (3rd, after Light Step) cannot come first without reordering FFV's rows: those two
-    // follow FFV's order (Summoner 3, Geomancer 1).
-    internal const int CapAbilities = 3;   // default, and the level the hybrid prerequisites name
-    private static readonly Dictionary<int, int> CapByJob = new()
-    {
-        [Knight] = 3, [Monk] = 3, [Thief] = 4, [WhiteMage] = 4, [BlackMage] = 4, [RedMage] = 2,
-        [Dragoon] = 2, [Samurai] = 3, [Berserker] = 1, [Beastmaster] = 3, [Ninja] = 3, [Ranger] = 3,
-        [Chemist] = 3, [Bard] = 2, [TimeMage] = 4, [Summoner] = 3, [BlueMage] = 3, [MysticKnight] = 5,
-        [Geomancer] = 1, [Dancer] = 2,
-    };
-    internal static int CapFor(int job) => CapByJob.TryGetValue(job, out var n) ? n : CapAbilities;
+    // Pre-Bahamut cap: one level short of mastery in every job (user decision 2026-12-19; was the spec table's abilities
+    // per job, 1 to 5). Bahamut opens the last level. Mime has a single level, which stays open.
+    internal static int CapFor(int job) => Math.Max(1, MaxLevel(job) - 1);
 
     internal static void Bind(ConfigFile cfg)
     {
         Mode = cfg.Bind("Jobs", "Progression", "FFI",
             new ConfigDescription("FFI = the job progression of docs/JOB-PROGRESSION-SPEC.md for the new characters (six starting jobs, " +
-                                  "crystal unlocks with per-character prerequisites, job level 3 cap before Bahamut, promoted sprites). Off = FFV's.",
+                                  "crystal unlocks with per-character prerequisites, jobs stop one level short of mastery before Bahamut, promoted sprites). Off = FFV's.",
                 new AcceptableValueList<string>("FFI", "Off")));
         if (!On) return;
         try
@@ -334,9 +323,9 @@ internal sealed class JobSystem : MonoBehaviour
     }
 
     // ---------- job level cap before Bahamut ----------
-    // Spec sections 1 and 3: jobs stop at their last pre-Bahamut ability (CapFor) until Bahamut. FFV keeps OwnedJobData.Level (= abilities learned + 1)
+    // Spec section 1: jobs stop one level short of mastery (CapFor) until Bahamut. FFV keeps OwnedJobData.Level (= abilities learned + 1)
     // and CurrentProficiency (total ABP); learned abilities follow from the level. Over the cap, the level and the ABP are
-    // held at the 3rd ability's threshold ("halts cleanly"; nothing is banked). Clamped in the battle result FFV
+    // held at the capped level's threshold ("halts cleanly"; nothing is banked). Clamped in the battle result FFV
     // builds (so no level-up is announced) and on the stored data as a safety net.
     internal static bool Capped => !Has(Milestone.Bahamut);
 
@@ -352,7 +341,7 @@ internal sealed class JobSystem : MonoBehaviour
         return changed;
     }
 
-    // content ids of abilities at learning level 4+ in jobs that have more than 3
+    // content ids of each job's last ability (above CapFor)
     private static HashSet<int>? _aboveCap;
     private static HashSet<int> AboveCap()
     {
@@ -427,7 +416,7 @@ internal sealed class JobSystem : MonoBehaviour
         catch (Exception e) { Plugin.L.LogWarning("[JOBS] result: " + e.Message); }
     }
 
-    // ---------- Knight's White Magic Lv. 3 (spec: Bahamut perk, Job Lv. 4+) ----------
+    // ---------- Knight's White Magic Lv. 3 (spec: Bahamut perk, the Knight's last level) ----------
     // A 7th Knight ability after FFV's six (learning row 1001, exp_table row 1001 at 990 ABP): new rows only, so it is
     // learnable once the cap lifts. Same content as White Mage's "White Magic Lv. 3" (command ability: !White Lv. 1-3).
     internal const int KnightWhiteRow = 1001, KnightWhiteAbp = 990, KnightWhiteContent = 7001;

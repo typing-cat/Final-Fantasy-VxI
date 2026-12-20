@@ -84,8 +84,9 @@ the map and the order of events is FFI's.
     crystals unlocks 16 more jobs (section 3).
 
   * JOB LEVEL CAP. Until you earn Bahamut's blessing (the "class change"
-    in FFI), every job stops at Job Level 3. Bahamut lifts the cap and
-    promotes everyone's look (Warrior to Knight, Thief to Ninja, and so on).
+    in FFI), every job stops one level short of mastery. Bahamut opens
+    each job's last level and promotes everyone's look (Warrior to Knight,
+    Thief to Ninja, and so on).
 
   * MAGIC belongs to the party, as in FFV: buy a spell once and every
     character who can cast that school and level can use it. FFI's spells
@@ -157,9 +158,9 @@ Each new character starts with a Knife and Clothes; the party starts with
                             also casts White Magic up to Lv. 3.
   Monk         !Kick        Fights barehanded; Focus, Chakra; Counter later.
   Thief        !Steal       Fast, evasive; Flee, Sprint; Mug later.
-  White Mage   !White       All White Magic (Lv. 1-4 before Bahamut).
-  Black Mage   !Black       All Black Magic (Lv. 1-4 before Bahamut).
-  Red Mage     !Red         White and Black Magic Lv. 1-2, Lv. 3 later;
+  White Mage   !White       All White Magic (Lv. 1-6).
+  Black Mage   !Black       All Black Magic (Lv. 1-6).
+  Red Mage     !Red         White and Black Magic Lv. 1-3;
                             Dualcast after Bahamut.
 
 Every job has one free ability slot: Attack, the job's own command, one
@@ -179,7 +180,7 @@ slot of your choice, and Item. (Freelancer and Mime, later, have more.)
                                 Black Mage -> Time Mage, Summoner
                                 Red Mage   -> Blue Mage, Mystic Knight
                               ...and the summon Odin.
-  Bahamut (class change)      Job Levels 4 to Master for every job; a second
+  Bahamut (class change)      The last level (mastery) of every job; a second
                               ability slot (where a job has one); passive
                               inheritance for Freelancer and Mime; White
                               Magic Lv. 3 for the Knight; promoted sprites;
@@ -199,17 +200,18 @@ Prerequisites are per character. A locked job is dimmed in the job window,
 and its description says what it needs ("Locked: needs ...").
 
 Order note: in FFI you usually beat Marilith before you reach the Citadel of
-Trials, so the Fire jobs come before the level cap lifts. Their Lv. 3
-prerequisites are reachable before Bahamut.
+Trials, so the Fire jobs come before the level cap lifts. Geomancer's
+prerequisites are reachable before Bahamut. Dancer's are not: Lv. 3 is the
+Bard's last level, so Dancer has to wait for his blessing.
 
 -------------------------------------------------------------------------------
 3.3 ABP before Bahamut
 -------------------------------------------------------------------------------
 
-At Job Level 3 a job stops gaining levels. Switch the character to another
-job to keep growing; the abilities you learned stay learned. That is the
-intended way to play the first half: get several jobs to Lv. 3 and mix their
-abilities in the one free slot.
+One level short of mastery, a job stops gaining levels, and ABP earned there
+is lost. Jobs have 2 to 7 levels, so a Knight stops at Lv. 6 and a Berserker
+at Lv. 1. Switch the character to another job to keep growing; the abilities
+you learned stay learned, and you can use them in the one free slot.
 
 
 ===============================================================================
@@ -507,13 +509,13 @@ CITADEL OF TRIALS (land the airship nearby and take the canoe upriver)
 
 BAHAMUT
   Bring the Rat's Tail to Bahamut. His blessing (FFI's class change):
-    - Job Levels 4 to Master open for every job;
+    - the last level (mastery) opens for every job;
     - Freelancer and Mime will inherit passives once you unlock them;
-    - the Knight learns White Magic Lv. 3 from Job Level 4;
+    - the Knight can learn White Magic Lv. 3, its last level;
     - everyone's sprite is promoted;
     - the summon Bahamut.
 
-From here on, ABP you earn raises jobs past Lv. 3 again.
+From here on, ABP you earn can master jobs.
 
 -------------------------------------------------------------------------------
 5.09 ONRAC, GAIA AND THE SUNKEN SHRINE (KRAKEN)                        [WLK09]
@@ -737,8 +739,8 @@ C. SPELLBLADE                                                          [APX0C]
 
 The Mystic Knight's !Spellblade puts a spell on the weapon. Blades are never
 sold: when the party gets a spell, it gets that spell's blade, as in FFV.
-The Mystic Knight can use a blade up to its Spellblade level (Lv. 1-4 before
-Bahamut, 5-6 after). Only swords and knives can hold a blade.
+The Mystic Knight can use a blade up to its Spellblade level (Lv. 1-5 before
+Bahamut, 6 after). Only swords and knives can hold a blade.
 
   Blade        Comes with         Where the spell is sold
   -----------  -----------------  ----------------------------------------
@@ -881,7 +883,7 @@ Q: The church won't revive my fallen character. Is that a bug?
 A: No. Priests sell hints now. Use a Phoenix Down, or Raise (Melmond) and
    Arise (Lufenia).
 
-Q: My Knight / Monk is stuck at Job Level 3.
+Q: My job stopped one level short of mastery.
 A: That's the cap before Bahamut. Switch to another job to keep earning
    abilities, and bring the Rat's Tail to Bahamut to lift it.
 
