@@ -339,7 +339,8 @@ coexistence rules in section 2.
   each of the four opens its list (Time Magic, Spellblade, Songs, Summons). The summon
   seller is FFI's wizard (purple hood, white beard; mapobject 28); his scene with the priest (2026-12-13) was removed
   2026-12-19 (user decision; `FfiSummoner.cs` in git history). Churches: the party can step between
-  the candlesticks onto the floor on both sides (2026-12-19, `CHURCH_FLOOR` in tools/maps/gen.py; tested in
+  the candlesticks onto the floor on both sides (2026-12-19, `CHURCH_FLOOR` in tools/maps/gen.py; the feet of the candlesticks
+  behind the party are drawn under it, `FfiMaps.ChurchCandles`; tested in
   Corneria and Crescent Lake). The Spellblade seller was removed
   2026-12-13. Sellers stood one tile too high, in the wall (y is a tile object's bottom edge); fixed 2026-12-13.
 - Inns: FFI's inn scripts (sc_sty_*) run with our ids (`FfiScripts`: price group 1000 + FFI's, maps, tracks,

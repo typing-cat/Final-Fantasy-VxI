@@ -376,6 +376,7 @@ internal static class FfiMaps
                     if (k == "damage") text = DamageCells(text);
                     if (k == "collision" && FfiMapRows.Churches.Contains((string)map["name"]!)) text = OpenChurch(text);
                     if (k == "tilemap") { text = NearEffects(FarGroups(text, pm, cacheDir), (string)map["name"]!); FfiRoofs.Note((string)map["name"]!, text); }
+                    if (k == "tilemap" && FfiMapRows.Churches.Contains((string)map["name"]!)) text = ChurchCandles(text);
                     Put(asset, Text(asset, text));
                 }
             }
@@ -502,6 +503,28 @@ internal static class FfiMaps
         var j = JsonNode.Parse(text)!;
         var data = j["layers"]![0]!["data"]!.AsArray();
         foreach (int cell in FfiMapRows.ChurchFloor) data[cell] = 0;
+        return j.ToJsonString();
+    }
+
+    // ... and its tilemap.json: FFI draws the candlesticks over everyone (its party never leaves the aisle), so in the
+    // opened gaps the foot of the candlestick behind the party crossed its head. The stems, feet and shadows that end
+    // above a walkable row go under the party: UpperLayer -> GroundLayer, the floor tile there -> BottomLayer (the
+    // half floor tiles of rows 8 and 9 are dropped: BottomLayer has that floor whole). Flames stay in front (CeilLayer),
+    // and so does the candlestick in row 11, which stands in front of that gap. All six churches have this layout.
+    private static string ChurchCandles(string text)
+    {
+        var j = JsonNode.Parse(text)!;
+        var layers = j["layers"]!.AsArray().First(l => (string?)l!["name"] == "TileGroup")!["layers"]!.AsArray();
+        JsonArray Data(string name) => layers.First(l => (string?)l!["name"] == name)!["data"]!.AsArray();
+        JsonArray bottom = Data("BottomLayer"), ground = Data("GroundLayer"), upper = Data("UpperLayer"), ceil = Data("CeilLayer");
+        foreach (var (row, col) in new[] { (8, 11), (8, 13), (9, 11), (9, 13), (10, 11), (10, 13), (9, 14), (10, 14), (12, 14) })
+        {
+            int i = row * 25 + col;
+            if (row >= 10 || col == 14) bottom[i] = (int)ground[i]!;
+            ground[i] = (int)upper[i]!;
+            upper[i] = 0;
+            if (col == 14) ceil[i] = 0;   // the same shadow once more
+        }
         return j.ToJsonString();
     }
 

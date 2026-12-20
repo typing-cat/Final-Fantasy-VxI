@@ -99,7 +99,7 @@ the shops sell. Status per part: MASTER-PLAN Phase 5. FFI's data: `ff1-cache/dat
      Alluring Air 6.
    - Summons: an old wizard (FFI's mapobject 28; was the hooded mapobject 84 until 2026-12-13) beside the church
      aisle, a plain shopkeeper (his scene with the priest was removed 2026-12-19), groups 1601+. He stands on the floor right of the
-     candlesticks (which are drawn over anyone in their column); the party walks to him between them (2026-12-19, tested in game). Melmond has no
+     candlesticks (whose flames are drawn over anyone behind them); the party walks to him between them (2026-12-19, tested in game). Melmond has no
      church: there he stands in the White Magic shop. Lv. 4–5 and Bahamut are story rewards (Phase 6).
    - FFV's White and Black spells FFI never sold (Libra, Mini, Shell, Reflect, Berserk, Esuna, Poison, Toad,
      Drain, Bio, Osmose): **not sold** (user decision 2026-12-13: only what the added jobs need is added;
