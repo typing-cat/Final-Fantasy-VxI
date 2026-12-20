@@ -158,7 +158,7 @@ internal sealed class JobSystem : MonoBehaviour
         if (job == Geomancer)
             return Learned(c, BlackMage) >= 3 && (Learned(c, Monk) >= 3 || Learned(c, Ranger) >= 3) ? null : "Black Mage 3 + Monk or Ranger 3";
         if (job == Dancer)
-            return Learned(c, Thief) >= 3 && Learned(c, Bard) >= 3 ? null : "Thief 3 + Bard 3";
+            return Learned(c, Thief) >= 3 && Learned(c, Bard) >= 2 ? null : "Thief 3 + Bard 2";
         int branches = 0;
         foreach (var kv in Branch)
         {

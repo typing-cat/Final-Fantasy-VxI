@@ -187,7 +187,7 @@ slot of your choice, and Item. (Freelancer and Mime, later, have more.)
                               the summon Bahamut.
   Fire Crystal (Marilith)     Geomancer: needs Black Mage Lv. 3 plus Monk
                                 Lv. 3 or Ranger Lv. 3.
-                              Dancer: needs Thief Lv. 3 plus Bard Lv. 3.
+                              Dancer: needs Thief Lv. 3 plus Bard Lv. 2.
                               ...and the summon Carbuncle.
   Water Crystal (Kraken)      Freelancer: needs one mastered job in any three
                                 of the six starting branches.
@@ -200,9 +200,8 @@ Prerequisites are per character. A locked job is dimmed in the job window,
 and its description says what it needs ("Locked: needs ...").
 
 Order note: in FFI you usually beat Marilith before you reach the Citadel of
-Trials, so the Fire jobs come before the level cap lifts. Geomancer's
-prerequisites are reachable before Bahamut. Dancer's are not: Lv. 3 is the
-Bard's last level, so Dancer has to wait for his blessing.
+Trials, so the Fire jobs come before the level cap lifts. Their
+prerequisites are reachable before Bahamut.
 
 -------------------------------------------------------------------------------
 3.3 ABP before Bahamut
@@ -232,9 +231,9 @@ There's no wrong party, since anyone can change jobs later. Some notes:
     free with the spells you buy, a Time Mage's Haste and Slow are sold
     early by the Magus, and a Summoner already owns whatever you bought
     from the Wizard.
-  * Plan the Fire jobs: if you want a Geomancer or Dancer, start raising
-    Black Mage + Monk (or Ranger), or Thief + Bard, to Lv. 3 on that
-    character before Marilith.
+  * Plan the Fire jobs: before Marilith, raise that character's Black Mage
+    and Monk (or Ranger) to Lv. 3 for a Geomancer, or Thief to Lv. 3 and
+    Bard to Lv. 2 for a Dancer.
 
 
 ===============================================================================

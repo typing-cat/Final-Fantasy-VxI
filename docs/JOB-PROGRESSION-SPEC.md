@@ -50,7 +50,7 @@ Each major milestone branches horizontally by shifting mechanical function rathe
 
 * **Fire Crystal (*Marilith* Defeated) — Unlocks 2 Hybrid Jobs:**
   * `Geomancer` *(Prerequisite: Black Mage Lv. 3 + Monk Lv. 3 or Ranger Lv. 3)*
-  * `Dancer` *(Prerequisite: Thief Lv. 3 + Bard Lv. 3)*
+  * `Dancer` *(Prerequisite: Thief Lv. 3 + Bard Lv. 2; user decision 2026-12-19, as Bard Lv. 3 is mastery and waits for Bahamut)*
 
 * **Water Crystal (*Kraken* Defeated) — Unlocks 1 Synthesis Job:**
   * `Freelancer` *(Prerequisite: Master at least 1 job from any 3 starting branches)* — Inherits all mastered passives and highest positive stat deltas.
