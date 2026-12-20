@@ -121,7 +121,8 @@ How to build and test: docs/DEVELOPMENT.md. History of how each fact was found: 
 - [C] Per-character lock: `JobContentController.SetData(characterStatusId, jobId)` per entry; `SetEnableView(false)`
   makes FFV refuse the entry but looks the same, so the mod dims it. `JobChangeWindowController.UpdateJobInfo`
   fills the description (the mod adds "Locked: needs …").
-- [C] `OwnedJobData.Level` = shown level + 1; `CurrentProficiency` = total ABP (menu shows it against the next
+- [C] `OwnedJobData.Level` = the shown level = abilities learned, but 1 for a new job too (seen in play 2026-12-19; the
+  earlier "+ 1" was wrong), so the mod counts levels from the ABP; `CurrentProficiency` = total ABP (menu shows it against the next
   `exp_table` threshold). Learned abilities are stored per character (`AbilityDictionary`). A learnable ability
   needs its own content id (`GetAbilityLearningJob(contentId)`).
 - [C] Cap: a postfix on `BattleResultProvider.Genelate` clamps the result; the stored data is clamped too.

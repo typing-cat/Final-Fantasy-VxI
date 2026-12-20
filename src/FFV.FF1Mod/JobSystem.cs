@@ -124,11 +124,14 @@ internal sealed class JobSystem : MonoBehaviour
         return null;
     }
 
-    // abilities learned in a job (FFV's OwnedJobData.Level counts from 1 = none learned; see ENGINE-NOTES section 6)
+    // abilities learned in a job, from its ABP: OwnedJobData.Level is 1 both for none and for one learned (ENGINE-NOTES section 6)
     internal static int Learned(OwnedCharacterData c, int job)
     {
         var j = JobData(c, job);
-        return j == null ? 0 : Math.Max(0, j.Level - 1);
+        if (j == null) return 0;
+        int n = 0, max = MaxLevel(job);
+        while (n < max && Threshold(job, n + 1) <= j.CurrentProficiency) n++;
+        return n;
     }
     internal static bool Mastered(OwnedCharacterData c, int job) => Learned(c, job) >= MaxLevel(job) && MaxLevel(job) > 0;
 
@@ -303,7 +306,7 @@ internal sealed class JobSystem : MonoBehaviour
                 var j = JobData(c, job);
                 if (j == null) { new OwnedCharacterClient().ReleaseJob(c.Id, job); j = JobData(c, job); }
                 if (j == null) continue;
-                j.Level = n + 1;
+                j.Level = Math.Max(1, n);
                 j.CurrentProficiency = n > 0 ? Threshold(job, n) : 0;
             }
             L($"test: every FFI character has {n} abilities in job {job}");
@@ -323,7 +326,7 @@ internal sealed class JobSystem : MonoBehaviour
     }
 
     // ---------- job level cap before Bahamut ----------
-    // Spec section 1: jobs stop one level short of mastery (CapFor) until Bahamut. FFV keeps OwnedJobData.Level (= abilities learned + 1)
+    // Spec section 1: jobs stop one level short of mastery (CapFor) until Bahamut. FFV keeps OwnedJobData.Level (= abilities learned, at least 1)
     // and CurrentProficiency (total ABP); learned abilities follow from the level. Over the cap, the level and the ABP are
     // held at the capped level's threshold ("halts cleanly"; nothing is banked). Clamped in the battle result FFV
     // builds (so no level-up is announced) and on the stored data as a safety net.
@@ -336,10 +339,14 @@ internal sealed class JobSystem : MonoBehaviour
         if (MaxLevel(j.Id) <= cap) return false;
         int lim = Threshold(j.Id, cap);
         bool changed = false;
-        if (j.Level > cap + 1) { j.Level = cap + 1; changed = true; }
+        if (j.Level > cap) { j.Level = cap; changed = true; }
         if (lim != int.MaxValue && j.CurrentProficiency > lim) { j.CurrentProficiency = lim; changed = true; }
         return changed;
     }
+
+    // the job is held at the cap: its ABP goes nowhere until Bahamut
+    private static bool AtCap(OwnedCharacterData? c, int job) =>
+        Capped && c != null && c.characterStatusId >= NewCharacters.FirstStatus && MaxLevel(job) > CapFor(job) && Learned(c, job) >= CapFor(job);
 
     // content ids of each job's last ability (above CapFor)
     private static HashSet<int>? _aboveCap;
@@ -455,6 +462,39 @@ internal sealed class JobSystem : MonoBehaviour
             postfix: new HarmonyLib.HarmonyMethod(typeof(JobSystem), nameof(SetDataPost)));
         h.Patch(HarmonyLib.AccessTools.Method(typeof(Serial.FF5.UI.KeyInput.JobChangeWindowController), nameof(Serial.FF5.UI.KeyInput.JobChangeWindowController.UpdateJobInfo)),
             postfix: new HarmonyLib.HarmonyMethod(typeof(JobSystem), nameof(JobInfoPost)));
+        var row = typeof(Serial.FF5.UI.KeyInput.ResultCharacterListContentController);
+        var mark = new HarmonyLib.HarmonyMethod(typeof(JobSystem), nameof(ResultRowPost));
+        h.Patch(HarmonyLib.AccessTools.Method(row, nameof(Serial.FF5.UI.KeyInput.ResultCharacterListContentController.SetData)), postfix: mark);
+        h.Patch(HarmonyLib.AccessTools.Method(row, nameof(Serial.FF5.UI.KeyInput.ResultCharacterListContentController.ForcedEndPerformance)), postfix: mark);
+        h.Patch(HarmonyLib.AccessTools.Method(typeof(Serial.FF5.UI.KeyInput.ResultCharacterListContentController._PlayPerformance_d__14), "MoveNext"),
+            postfix: new HarmonyLib.HarmonyMethod(typeof(JobSystem), nameof(ResultCountPost)));
+    }
+
+    // ---------- cap indicator: a nudge to try another job (user request 2026-12-19) ----------
+    // Battle results: "CAP" in gold instead of the ABP to the next level (FFV rewrites that text while it counts).
+    // Job window: the job's name in gold, and a line in its description.
+
+    private static readonly Color CapGold = new(1f, 0.85f, 0.3f, 1f);
+    private static readonly Dictionary<IntPtr, Color> _abpColors = new();
+
+    private static void ResultCountPost(Serial.FF5.UI.KeyInput.ResultCharacterListContentController._PlayPerformance_d__14 __instance) =>
+        ResultRowPost(__instance?.__4__this!);
+
+    private static void ResultRowPost(Serial.FF5.UI.KeyInput.ResultCharacterListContentController __instance)
+    {
+        try
+        {
+            var t = __instance?.view?.abpValueText;
+            if (t == null) return;
+            if (!_abpColors.TryGetValue(t.Pointer, out var orig)) { orig = t.color; _abpColors[t.Pointer] = orig; }
+            var c = __instance!.targetData?.AfterData;
+            bool cap = Active && c != null && AtCap(c, c.JobId);
+            t.color = cap ? CapGold : orig;
+            if (!cap) return;
+            t.text = "CAP";
+            if (_logged.Add($"cap:{c!.Id}:{c.JobId}")) L($"results: [{c.Id}] job {c.JobId} marked CAP");
+        }
+        catch (Exception e) { Plugin.L.LogWarning("[JOBS] results row: " + e.Message); }
     }
 
     // the selected job's description says what a locked job still needs
@@ -465,7 +505,13 @@ internal sealed class JobSystem : MonoBehaviour
             if (!Active || characterData == null || targetJob == null) return;
             string? why = Prerequisite(characterData, targetJob.Id);
             var t = __instance.view?.infoJobDescriptText;
-            if (why == null || t == null) return;
+            if (t == null) return;
+            if (why == null)
+            {
+                const string cap = "Level cap reached for now: try another job.";
+                if (AtCap(characterData, targetJob.Id) && !t.text.Contains(cap)) t.text = cap + "\n" + t.text;
+                return;
+            }
             string need = why == "not unlocked" ? "Locked: not yet granted by a crystal." : $"Locked: needs {why}.";
             if (!t.text.Contains(need)) t.text = need + "\n" + t.text;
         }
@@ -492,7 +538,16 @@ internal sealed class JobSystem : MonoBehaviour
             if (c == null) return;
             string? why = Prerequisite(c, jobId);
             Dim(__instance, why != null);
-            if (why == null) return;
+            if (why == null)
+            {
+                var name = __instance.view?.jobNameText;
+                if (name != null && AtCap(c, jobId))   // Dim put the plain colour back first
+                {
+                    name.color = CapGold;
+                    if (_logged.Add($"capjob:{characterStatusId}:{jobId}")) L($"job window: s{characterStatusId} {JobName(jobId)} at its cap");
+                }
+                return;
+            }
             __instance.SetEnableView(false);
             if (_logged.Add($"{characterStatusId}:{jobId}")) L($"job window: s{characterStatusId} {JobName(jobId)} locked ({why})");
         }

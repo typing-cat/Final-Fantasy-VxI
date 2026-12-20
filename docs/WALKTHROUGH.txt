@@ -212,6 +212,9 @@ is lost. Jobs have 2 to 7 levels, so a Knight stops at Lv. 6 and a Berserker
 at Lv. 1. Switch the character to another job to keep growing; the abilities
 you learned stay learned, and you can use them in the one free slot.
 
+A job at its cap shows a gold CAP in the ABP column after a battle, and its
+name is gold in the job window: time to try another one.
+
 
 ===============================================================================
 4. PARTY ADVICE                                                        [PTY00]
