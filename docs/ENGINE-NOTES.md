@@ -140,6 +140,12 @@ How to build and test: docs/DEVELOPMENT.md. History of how each fact was found: 
   bc_ff5 sprite at the title (address `Assets/GameAssets/Serial/Res/Chara/Battle/<BUNDLE>/<Pose>`, plus _O / _Z
   variants). New group: register sprites (point filter), add the path group and `CharacterAssetLoader.SpriteList`
   (base, _o, _z), then rebuild the name provider; without the rebuild, battles hang silently on loading.
+- [C] A changed shape is another battle group (`InstantiateManager.LoadPlayerMotions`): the member's group without its
+  `_jNN` part (`SerialBattleUtility.GetFormChangeGroupNameBase`; Old and Zombie keep it) plus `_t` Toad, `_m` Mini, `_o` Old,
+  `_z` Zombie (`AssetUtility.GetCharacterGroupNameFromCondition`). A missing group throws a null reference every frame
+  from the attack's effect: the battle freezes with the attack's name on screen, and nothing reaches BepInEx's log
+  (issue #16). FormSprites points ours to FFV's `bc_ff5_p00N_t` / `_m`. The menus use the same groups. On the field our
+  characters keep their normal sprite (FFV's field table only knows its own characters).
 - [C] FFI's battle groups have transparent LeftAttack frames (FFI punches once); CacheSprites shows RightAttack.
 - [C] Field: the player draws through `SpriteAnimLastFieldEntity`; editing its sprite cache after setup does
   nothing. Working: `SetupSpritesAnim(dict pose → sprite, its animAsset, empty list)` + `UpdateSprite(true)`, in

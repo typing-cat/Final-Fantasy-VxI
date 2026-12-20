@@ -19,6 +19,8 @@
 #   Down1, Right1 ...: exactly one step (a plain Down can skip several rows of a long list).
 # MILESTONES=Earth,Bahamut  set FFI progression milestones after loading (JobSystem; Fire, Water, Wind too).
 # JOBLV=7:3,6:2  give every FFI character that many learned abilities in those jobs after loading.
+# STATUS=14,13,37  a condition id per party member after loading (14 Toad, 13 Mini, 37 Old; 0 = none): menus, field,
+#              and with BATTLE a battle entered in that shape.
 # MAGIC=all|new  give the party every spell (FFV and the new FFI ones) or only the new ones after loading.
 # ITEMS=all  put three of every FFI weapon, armor piece and item in the bag after loading; ITEMS=menu also uses
 #   X-Potion, Dry Ether and Sleeping Bag through the menu's functions on the first member at 1 HP / 1 MP.
@@ -84,7 +86,7 @@ python3 tools/setcfg.py AutoTest Run NewGame \
   PartyRefill "${REFILL:-false}" Walk "${WALK:-false}" Path "${PATH_KEYS:-}" OpenMap "${MAP:-false}" \
   OpenMenu "${MAINMENU:-false}" SkipOpeningAt "${SKIPAT:-0.5}" OpeningFrom "${OPFROM:-0}" \
   ShotEvery "${SHOTEVERY:-0}" ShotDir "${SHOTEVERY:+$SHOTDIR/every}" MenuShot "${MENU:--1}" \
-  MenuKeys "${MENUKEYS:-}" MainMenuKeys "${MMKEYS:-}" Milestones "${MILESTONES:-}" JobLevels "${JOBLV:-}" \
+  MenuKeys "${MENUKEYS:-}" MainMenuKeys "${MMKEYS:-}" Milestones "${MILESTONES:-}" JobLevels "${JOBLV:-}" Status "${STATUS:-}" \
   Magic "${MAGIC:-}" Items "${ITEMS:-}" FirstJob "${FIRSTJOB:-0}" RunScript "${RUNSCRIPT:-}" \
   Vehicle "${VEHICLE:-}" RunPress "${RUNPRESS:-0}" RunAt "${RUNAT:-}" RunDelay "${RUNDELAY:-4}" \
   Leader "${LEADER:-0}" SceneSkip "${SCENESKIP:-false}" BgmTour "${BGMTOUR:-}" BgmKeep "${BGMKEEP:-true}" \
@@ -101,7 +103,7 @@ restore() {
   python3 tools/setcfg.py AutoTest Run Off \
     StartMap 0 StartPoint 0 Battle 0 EnemyHpPercent 0 PartyRefill false Walk false Path "" OpenMap false \
     OpenMenu false SkipOpeningAt 0 OpeningFrom 0 ShotEvery 0 ShotDir "" MenuShot -1 MenuKeys "" MainMenuKeys "" \
-    Milestones "" JobLevels "" Magic "" Items "" FirstJob 0 RunScript "" Vehicle "" RunPress 0 RunAt "" \
+    Milestones "" JobLevels "" Status "" Magic "" Items "" FirstJob 0 RunScript "" Vehicle "" RunPress 0 RunAt "" \
     RunDelay 4 Leader 0 SceneSkip false BgmTour "" BgmKeep true Trace true Flags "" Gil 0 Give "" \
     SaveCheck false SaveKeep "" SaveLoad "" TitleConfig false Cast "" BattleWatchSeconds 25 BattleKeys "" >/dev/null
   python3 tools/setcfg.py Game Current "${GAMEWAS:-FFI}" >/dev/null

@@ -101,6 +101,7 @@ internal static class NewCharacters
                 }
             Last.Data.CharacterAssetNameProvider.Reset();
             Last.Data.CharacterAssetNameProvider.SetupAssetNames();
+            FormSprites.Ensure();
             Plugin.L.LogInfo($"[NEWCHAR] promoted sprites {(on ? "on" : "off")}: {n} character_asset rows");
         }
         catch (Exception e) { Plugin.L.LogError("[NEWCHAR] promote: " + e); }
@@ -216,6 +217,7 @@ internal static class NewCharacters
             // FFV builds its (status, job) -> sprite-group table once; rebuild it so the new rows are seen.
             Last.Data.CharacterAssetNameProvider.Reset();
             Last.Data.CharacterAssetNameProvider.SetupAssetNames();
+            FormSprites.Ensure();
             string chk = Last.Data.CharacterAssetNameProvider.GetAssetName(mm, FirstStatus, Starting[0].Job);
             Plugin.L.LogInfo($"[NEWCHAR] status {FirstStatus}..{LastStatus} added (members {FirstStatus}..{FirstStatus + Members - 1}, hidden 5th {ReserveStatus}); {sprites}/{groups.Count} sprite groups; " +
                              $"asset({FirstStatus}, {Starting[0].Job}) = '{chk}'");

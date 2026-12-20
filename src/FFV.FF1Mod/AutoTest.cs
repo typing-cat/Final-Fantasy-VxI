@@ -37,7 +37,7 @@ internal sealed class AutoTest : MonoBehaviour
     internal static ConfigEntry<bool> PartyRefill, Walk, OpenMap, OpenMenu;
     internal static ConfigEntry<string> PathEntry;
     internal static ConfigEntry<float> SkipOpeningAt;
-    internal static ConfigEntry<string> MainMenuKeys, Milestones, JobLevels, Magic, Items, Cast, BattleKeys;
+    internal static ConfigEntry<string> MainMenuKeys, Milestones, JobLevels, Status, Magic, Items, Cast, BattleKeys;
     internal static ConfigEntry<int> FirstJob;
     internal static ConfigEntry<string> RunScript, Flags, Vehicle, RunAt;
     internal static ConfigEntry<int> Gil;
@@ -110,6 +110,7 @@ internal sealed class AutoTest : MonoBehaviour
         Items = cfg.Bind("AutoTest", "Items", "", "Test only: after the map loads, all = one of every FFI weapon, armor piece and new item in the bag (FfiItems).");
         Magic = cfg.Bind("AutoTest", "Magic", "", "Test only: after the map loads, give the party spells: all = every FFV spell and the new FFI ones, new = only the new ones (FfiMagic).");
         JobLevels = cfg.Bind("AutoTest", "JobLevels", "", "Test only: job:abilities pairs (e.g. 7:3,6:2) given to every FFI character after the map loads (JobSystem).");
+        Status = cfg.Bind("AutoTest", "Status", "", "Test only: a condition id per party member after the map loads, e.g. 14,13,37 (Toad, Mini, Old; 0 = none; JobSystem).");
         MenuKeys = cfg.Bind("AutoTest", "MenuKeys", "", "Test only: comma-separated party-screen keys (MenuKey names, e.g. Down,Confirm) to press instead of the scripted ones; the result is given on the screen they lead to (a last key Go carries on into the game).");
         OpenMap = cfg.Bind("AutoTest", "OpenMap", false, "Test only: after the map loads, open the full-screen world map (the minimap button) and give the result there.");
         OpeningFrom = cfg.Bind("AutoTest", "OpeningFrom", 0, "Test only: jump FFI's opening script to this instruction right after it starts (0 = from the beginning).");

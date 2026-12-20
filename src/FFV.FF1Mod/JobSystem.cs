@@ -288,7 +288,7 @@ internal sealed class JobSystem : MonoBehaviour
         }
     }
 
-    // [AutoTest] Milestones / JobLevels (tests only; tests never save)
+    // [AutoTest] Milestones / JobLevels / FirstJob / Status (tests only; tests never save)
     private static void TestSetup(UserDataManager u)
     {
         var ms = AutoTest.Milestones?.Value ?? "";
@@ -323,6 +323,17 @@ internal sealed class JobSystem : MonoBehaviour
             L($"test: [{c.Id}] switched to job {fj} (now {c.JobId})");
         }
         if (jl.Length > 0 || fj > 0) LogJobs(u);
+        var st = (AutoTest.Status?.Value ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        for (int i = 0, n = 0; i < u.OwnedCharacterList.Count && n < st.Length; i++)
+        {
+            var c = u.OwnedCharacterList[i];
+            if (c?.Parameter == null || c.characterStatusId < NewCharacters.FirstStatus) continue;
+            if (!int.TryParse(st[n++], out int id) || id == 0) continue;
+            var cond = MasterManager.Instance.GetData<Condition>(id);
+            if (cond == null) { L($"test: condition {id} missing"); continue; }
+            c.Parameter.CurrentConditionList.Add(cond);
+            L($"test: [{c.Id}] has condition {id}");
+        }
     }
 
     // ---------- job level cap before Bahamut ----------
